@@ -1,3 +1,5 @@
+@import "../base/tokens.css";
+
 .units-page {
     padding: 30px;
 }
@@ -22,7 +24,7 @@
 }
 
 .add-btn {
-    background: #0f9d58;
+    background: #1e864a;
     color: white;
     padding: 12px 18px;
     border-radius: 10px;
@@ -32,7 +34,7 @@
 }
 
 .add-btn:hover {
-    background: #0c7c45;
+    background: #166c3b;
 }
 
 /* SUMMARY */
@@ -81,12 +83,12 @@
 
 .icon.green {
     background: #dcfce7;
-    color: #16a34a;
+    color: #1c7e46;
 }
 
 .icon.orange {
     background: #ffedd5;
-    color: #ea580c;
+    color: #ad580c;
 }
 
 /* TABLE CARD */
@@ -213,7 +215,7 @@ tbody td {
 }
 
 .approve-btn {
-    background: #16a34a;
+    background: #1e864a;
     color: white;
     padding: 8px 14px;
     border-radius: 8px;
@@ -223,7 +225,7 @@ tbody td {
 
 .reject-btn {
     background: #fee2e2;
-    color: #dc2626;
+    color: #c62828;
     padding: 8px 14px;
     border-radius: 8px;
     text-decoration: none;
@@ -231,7 +233,7 @@ tbody td {
 }
 
 .verified-text {
-    color: #16a34a;
+    color: #1c7e46;
     font-weight: 600;
 }
 

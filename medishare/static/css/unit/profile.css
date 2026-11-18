@@ -1,3 +1,5 @@
+@import "../base/tokens.css";
+
 /* ==========================================
    PROFILE PAGE
 ========================================== */
@@ -34,7 +36,7 @@
     width: 90px;
     height: 90px;
     border-radius: 24px;
-    background: linear-gradient(135deg, #2d9cf0, #1f7fd1);
+    background: linear-gradient(135deg, #0e79ca, #0a63a6);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -106,7 +108,7 @@
 }
 
 .accent-primary .stat-icon{
-    background: linear-gradient(135deg, #2d9cf0, #1f7fd1);
+    background: linear-gradient(135deg, #0e79ca, #0a63a6);
 }
 
 .accent-accent .stat-icon{
@@ -163,7 +165,7 @@
 }
 
 .info-card-header i{
-    color: #2d9cf0;
+    color: #0e79ca;
     font-size: 1rem;
 }
 
@@ -183,14 +185,14 @@
 
 /* ==========================================
    VERIFICATION BADGE
-========================================== */
+========================================= */
 
 .verification-badge{
     display: inline-flex;
     align-items: center;
     gap: .45rem;
-    color: #27ae60;
-    background: rgba(39, 174, 96, 0.12);
+    color: #1c7e46;
+    background: rgba(28, 126, 70, 0.12);
     padding: .45rem .85rem;
     border-radius: 999px;
     font-size: .9rem;
@@ -218,13 +220,13 @@
 }
 
 .btn-primary{
-    background: linear-gradient(135deg, #2d9cf0, #1f7fd1);
+    background: linear-gradient(135deg, #0e79ca, #0a63a6);
     color: #ffffff;
 }
 
 .btn-primary:hover{
     transform: translateY(-2px);
-    box-shadow: 0 12px 24px rgba(45, 156, 240, 0.25);
+    box-shadow: 0 12px 24px rgba(14, 121, 202, 0.25);
 }
 
 .btn-secondary{

@@ -1,18 +1,20 @@
+@import "../base/tokens.css";
+
 :root {
-  --primary: #2e8b57;
+  --primary: #2c8553;
   --primary-hover: #256f46;
   --secondary: #4a90e2;
-  --success: #27ae60;
-  --danger: #e74c3c;
-  --warning: #f4b400;
+  --success: #1e864a;
+  --danger: #c62828;
+  --warning: #b75d0d;
   --bg: #f5f7fa;
   --card: #ffffff;
   --border: #e5e7eb;
   --text: #1f2937;
-  --muted: #6b7280;
+  --muted: #5b6472;
   --highlight: #e8f5e9;
   --shadow: 0 22px 55px rgba(31, 41, 55, 0.11);
-  --soft-shadow: 0 14px 36px rgba(46, 139, 87, 0.14);
+  --soft-shadow: 0 14px 36px rgba(44, 133, 83, 0.14);
 }
 
 * {
@@ -184,7 +186,7 @@ a {
   width: 30px;
   height: 30px;
   place-items: center;
-  color: var(--primary);
+  color: #256f46;
   background: var(--highlight);
   border-radius: 50%;
 }
@@ -309,12 +311,12 @@ a {
 .error {
   margin: 18px 0 0;
   padding: 12px 14px;
-  color: var(--danger);
+  color: #c0392b;
   font-size: 0.94rem;
   font-weight: 700;
   text-align: center;
-  background: rgba(231, 76, 60, 0.09);
-  border: 1px solid rgba(231, 76, 60, 0.16);
+  background: rgba(192, 57, 43, 0.09);
+  border: 1px solid rgba(192, 57, 43, 0.16);
   border-radius: 16px;
 }
 

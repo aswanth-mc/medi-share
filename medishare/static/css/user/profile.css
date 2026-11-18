@@ -1,12 +1,14 @@
+@import "../base/tokens.css";
+
 :root {
-  --primary: #168653;
-  --primary-dark: #10633d;
-  --primary-light: #e8f5ed;
+  --primary: #1e7cb1;
+  --primary-dark: #1a6c9c;
+  --primary-light: #eaf6fd;
   --bg-sage: #f2f7f4;
   --card-bg: #ffffff;
   --border-light: #e0ece4;
   --text-main: #1f2937;
-  --text-muted: #6b7280;
+  --text-muted: #5b6472;
   --shadow-sm: 0 4px 20px rgba(16, 99, 61, 0.05);
 }
 

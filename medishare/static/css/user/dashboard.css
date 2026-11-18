@@ -1,40 +1,41 @@
 
+@import "../base/tokens.css";
+
 /* ========================================
-   MEDISHARE - HEALTHCARE GREEN THEME
+   MEDISHARE - DASHBOARD THEME
 ======================================== */
 
 :root {
-  /* Primary Green Theme */
-  --primary: #168653;
-  --primary-dark: #10633d;
-  --primary-light: #e8f5ed;
-  --success: #27ae60;
+  --primary: #1e7cb1;
+  --primary-dark: #1a6c9c;
+  --primary-light: #eaf6fd;
+  --success: #1e864a;
 
   /* Status Colors */
-  --danger: #dc4b4b;
-  --warning: #e6a23c;
-  --info: #2563eb;
+  --danger: #c62828;
+  --warning: #b75d0d;
+  --info: #0d6eb7;
   --info-light: #eff6ff;
 
   /* Background */
-  --bg: #f3f8f5;
+  --bg: #f5f7fa;
   --card: #ffffff;
 
   /* Text */
   --text: #1f2937;
-  --muted: #6b7280;
+  --muted: #5b6472;
 
   /* Borders and Hover */
-  --border: #dce9e0;
-  --hover: #e8f5ed;
+  --border: #e5e7eb;
+  --hover: #eaf6fd;
 
   /* Effects */
-  --shadow: 0 8px 25px rgba(16, 99, 61, 0.07);
-  --green-shadow: 0 4px 12px rgba(22, 134, 83, 0.15);
+  --shadow: 0 8px 25px rgba(30, 124, 177, 0.07);
+  --green-shadow: 0 4px 12px rgba(30, 124, 177, 0.15);
 
   /* Accessibility */
-  --focus: #168653;
-  --focus-ring: 0 0 0 3px rgba(22, 134, 83, 0.2);
+  --focus: #1e7cb1;
+  --focus-ring: 0 0 0 3px rgba(30, 124, 177, 0.2);
   --disabled: #9ca3af;
   --disabled-bg: #f3f4f6;
 }
@@ -245,10 +246,10 @@
 
 .stock-badge {
   padding: 6px 9px;
-  color: var(--success);
+  color: var(--success-text, #1c7e46);
   font-size: 0.72rem;
   font-weight: 800;
-  background: rgba(39, 174, 96, 0.1);
+  background: rgba(30, 134, 74, 0.12);
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -259,13 +260,13 @@
 }
 
 .status-collected {
-  color: var(--success);
-  background: rgba(39, 174, 96, 0.1);
+  color: var(--success-text, #1c7e46);
+  background: rgba(30, 134, 74, 0.12);
 }
 
 .status-removed {
   color: var(--danger);
-  background: rgba(220, 75, 75, 0.1);
+  background: rgba(198, 40, 40, 0.1);
 }
 
 

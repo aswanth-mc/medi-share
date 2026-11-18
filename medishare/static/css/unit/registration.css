@@ -1,15 +1,17 @@
 
+@import "../base/tokens.css";
+
 /* =====================================
    ROOT VARIABLES
 ===================================== */
 
 :root {
-    --primary-green: #108553;
-    --primary-dark: #0d6d44;
+    --primary-green: #2c8553;
+    --primary-dark: #256f46;
     --light-green: #f0f9f4;
 
     --text-dark: #2d3436;
-    --text-muted: #636e72;
+    --text-muted: #5b6472;
 
     --border-gray: #dfe6e9;
     --background: #f8faf9;

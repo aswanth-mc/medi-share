@@ -1,3 +1,5 @@
+@import "../base/tokens.css";
+
 .summary-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(140px, 1fr));
@@ -45,18 +47,18 @@
 }
 
 .green {
-  color: var(--success);
-  background: rgba(39, 174, 96, 0.1);
+  color: var(--success-text, #1c7e46);
+  background: rgba(28, 126, 70, 0.12);
 }
 
 .orange {
-  color: var(--warning);
-  background: rgba(242, 153, 74, 0.12);
+  color: var(--warning, #b75d0d);
+  background: rgba(183, 93, 13, 0.12);
 }
 
 .red {
-  color: var(--danger);
-  background: rgba(235, 87, 87, 0.1);
+  color: var(--danger, #c62828);
+  background: rgba(198, 40, 40, 0.1);
 }
 
 .dashboard-grid {
@@ -148,7 +150,7 @@
 
 .reject {
   color: var(--danger);
-  background: rgba(235, 87, 87, 0.1);
+  background: rgba(198, 40, 40, 0.1);
 }
 
 .activity-list,

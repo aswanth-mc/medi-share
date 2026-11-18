@@ -1,3 +1,5 @@
+@import "../base/tokens.css";
+
 *{
     margin:0;
     padding:0;
@@ -29,12 +31,12 @@ body{
 
 .page-header h1{
     font-size:32px;
-    color:#108553;
+    color:var(--primary-green, #2c8553);
     margin-bottom:8px;
 }
 
 .page-header p{
-    color:#636e72;
+    color:var(--muted, #5b6472);
     font-size:15px;
 }
 
@@ -84,7 +86,7 @@ body{
 .inventory-content h3{
     font-size:22px;
     margin-bottom:18px;
-    color:#108553;
+    color:var(--primary-green, #2c8553);
 }
 
 /* DETAILS */
@@ -105,7 +107,7 @@ body{
 
 .status-badge{
     background:#d4f5e9;
-    color:#108553;
+    color:var(--success-text, #1c7e46);
     padding:6px 12px;
     border-radius:20px;
     font-size:13px;
@@ -137,7 +139,7 @@ body{
 .edit-btn{
     flex:1;
     text-align:center;
-    background:#108553;
+    background:var(--primary-green, #2c8553);
     color:white;
     text-decoration:none;
     padding:12px;
@@ -147,7 +149,7 @@ body{
 }
 
 .edit-btn:hover{
-    background:#0d6d44;
+    background:var(--primary-green-dark, #256f46);
 }
 
 .delete-btn{
@@ -185,12 +187,12 @@ body{
 }
 
 .empty-state h2{
-    color:#108553;
+    color:var(--primary-green, #2c8553);
     margin-bottom:10px;
 }
 
 .empty-state p{
-    color:#636e72;
+    color:var(--muted, #5b6472);
 }
 
 /* RESPONSIVE */

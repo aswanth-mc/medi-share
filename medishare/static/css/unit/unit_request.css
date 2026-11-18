@@ -1,3 +1,5 @@
+@import "../base/tokens.css";
+
 /* ==========================================
    PAGE LAYOUT
 ========================================== */
@@ -23,8 +25,8 @@
 .overview-panel {
     background: linear-gradient(
         135deg,
-        #2d9cf0 0%,
-        #56b4ff 100%
+        #0e79ca 0%,
+        #1e7cb1 100%
     );
     border-radius: 28px;
     padding: 38px;
@@ -168,17 +170,17 @@
 }
 
 .primary-action {
-    background: #2d9cf0;
+    background: #0e79ca;
     color: #ffffff;
 }
 
 .primary-action:hover {
-    background: #1787dd;
+    background: #0b66aa;
 }
 
 .secondary-action {
     background: #fff1f2;
-    color: #ef4444;
+    color: #c62828;
 }
 
 .secondary-action:hover {

@@ -1,3 +1,5 @@
+@import "../base/tokens.css";
+
 /* ==========================================
    PAGE
 ========================================== */
@@ -38,7 +40,7 @@
 }
 
 .edit-header p {
-    color: #6b7280;
+    color: #5b6472;
     font-size: 0.95rem;
 }
 
@@ -163,7 +165,7 @@
     padding: 12px 26px;
     border: none;
     border-radius: 12px;
-    background: #10b981;
+    background: #1e864a;
     color: white;
     font-size: 0.95rem;
     font-weight: 600;
@@ -172,7 +174,7 @@
 }
 
 .save-btn:hover {
-    background: #059669;
+    background: #166c3b;
 }
 
 

@@ -1,13 +1,15 @@
+@import "../base/tokens.css";
+
 :root {
   /* Primary Green Theme */
-  --primary: #168653;
-  --primary-dark: #10633d;
+  --primary: #2c8553;
+  --primary-dark: #256f46;
   --primary-light: #e8f5ed;
-  --success: #27ae60;
+  --success: #1e864a;
 
   /* Status Colors */
-  --danger: #dc4b4b;
-  --warning: #e6a23c;
+  --danger: #c62828;
+  --warning: #b75d0d;
 
   /* Background */
   --bg: #f3f8f5;
@@ -15,7 +17,7 @@
 
   /* Text */
   --text: #1f2937;
-  --muted: #6b7280;
+  --muted: #5b6472;
 
   /* Borders and Hover */
   --border: #dce9e0;
@@ -222,7 +224,7 @@ select {
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
-  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6472' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
   background-repeat: no-repeat;
   background-position: right 14px center;
   background-size: 16px;

@@ -1,3 +1,5 @@
+@import "../base/tokens.css";
+
 .inventory-page {
     padding: 30px;
 }
@@ -21,7 +23,7 @@
 }
 
 .add-btn {
-    background: #16a34a;
+    background: #1e864a;
     color: white;
     text-decoration: none;
     padding: 12px 18px;
@@ -31,7 +33,7 @@
 }
 
 .add-btn:hover {
-    background: #15803d;
+    background: #166c3b;
 }
 
 .inventory-grid {
@@ -78,7 +80,7 @@
 
 .stock-badge {
     background: #dcfce7;
-    color: #15803d;
+    color: #1c7e46;
     padding: 6px 12px;
     border-radius: 999px;
     font-size: 0.85rem;

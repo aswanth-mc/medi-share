@@ -1,3 +1,5 @@
+@import "../base/tokens.css";
+
 * {
     margin: 0;
     padding: 0;
@@ -7,7 +9,7 @@
 body.choice-body {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: #f6f9f7;
-    color: #1f2937;
+    color: var(--text, #1f2937);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -40,7 +42,7 @@ body.choice-body {
 }
 
 .back-link:hover {
-    color: #1f2937;
+    color: var(--primary-green, #2c8553);
 }
 
 .brand-logo {
@@ -51,7 +53,7 @@ body.choice-body {
 }
 
 .brand-logo span {
-    color: #237048;
+    color: var(--primary-green, #2c8553);
 }
 
 /* Container */
@@ -89,11 +91,11 @@ h1 {
 }
 
 h1 .highlight {
-    color: #237048;
+    color: var(--primary-green, #2c8553);
 }
 
 .subtitle {
-    color: #6b7280;
+    color: var(--muted, #5b6472);
     font-size: 1rem;
     margin-bottom: 2.5rem;
     max-width: 500px;
@@ -143,7 +145,7 @@ h1 .highlight {
 }
 
 .choice-card .desc {
-    color: #6b7280;
+    color: var(--muted, #5b6472);
     font-size: 0.92rem;
     line-height: 1.5;
     flex-grow: 1;
@@ -157,7 +159,7 @@ h1 .highlight {
     justify-content: space-between;
     width: 100%;
     padding: 0.85rem 1.25rem;
-    background-color: #237048;
+    background-color: var(--primary-green, #2c8553);
     color: #ffffff;
     font-weight: 600;
     font-size: 0.95rem;
@@ -167,7 +169,7 @@ h1 .highlight {
 }
 
 .btn-select:hover {
-    background-color: #1a5737;
+    background-color: var(--primary-green-dark, #256f46);
 }
 
 .btn-select .arrow {

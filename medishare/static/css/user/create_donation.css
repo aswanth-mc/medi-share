@@ -1,6 +1,8 @@
+@import "../base/tokens.css";
+
 :root {
 
-    --primary-green: #108553;
+    --primary-green: #2c8553;
     --light-green: #f0f9f4;
 
     --text-dark: #2d3436;

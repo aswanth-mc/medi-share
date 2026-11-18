@@ -1,12 +1,15 @@
+@import "../base/tokens.css";
+
 :root {
-  --primary: #2d9cdb;
-  --primary-dark: #247fb3;
-  --success: #27ae60;
-  --danger: #eb5757;
+  --primary: #1e7cb1;
+  --primary-dark: #1a6c9c;
+  --success: #1e864a;
+  --warning: #b75d0d;
+  --danger: #c62828;
   --bg: #f5f7fa;
   --card: #ffffff;
   --text: #1f2937;
-  --muted: #6b7280;
+  --muted: #5b6472;
   --border: #e5e7eb;
   --hover: #eaf6fd;
 }
