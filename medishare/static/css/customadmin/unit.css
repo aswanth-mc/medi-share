@@ -14,7 +14,7 @@
 }
 
 .page-header h1 {
-    font-size: 32px;
+    font-size: 2rem;
     color: #1e293b;
     margin-bottom: 5px;
 }
@@ -57,7 +57,7 @@
 }
 
 .summary-card h3 {
-    font-size: 28px;
+    font-size: 1.75rem;
     margin-bottom: 5px;
     color: #0f172a;
 }
@@ -73,7 +73,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 24px;
+    font-size: 1.5rem;
 }
 
 .icon.blue {
@@ -143,7 +143,7 @@ thead th {
     padding: 18px;
     text-align: left;
     color: #475569;
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 tbody td {
@@ -177,7 +177,7 @@ tbody td {
 
 .unit-info span {
     color: #64748b;
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 /* BADGES */
@@ -185,7 +185,7 @@ tbody td {
 .badge {
     padding: 8px 14px;
     border-radius: 30px;
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 600;
 }
 
@@ -220,7 +220,7 @@ tbody td {
     padding: 8px 14px;
     border-radius: 8px;
     text-decoration: none;
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 .reject-btn {
@@ -229,7 +229,7 @@ tbody td {
     padding: 8px 14px;
     border-radius: 8px;
     text-decoration: none;
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 .verified-text {

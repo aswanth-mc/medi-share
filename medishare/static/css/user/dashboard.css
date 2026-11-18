@@ -609,7 +609,7 @@
 
 .quantity-box label {
   color: var(--text);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
@@ -621,7 +621,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   outline: none;
-  font-size: 15px;
+  font-size: 0.9375rem;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 

@@ -7,7 +7,7 @@
 }
 
 body.choice-body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--font-sans);
     background-color: #f6f9f7;
     color: var(--text, #1f2937);
     min-height: 100vh;

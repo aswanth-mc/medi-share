@@ -18,7 +18,7 @@ body {
 
     margin: 0;
 
-    font-family: Arial, sans-serif;
+    font-family: var(--font-sans);
 
     background: #f8faf9;
 }

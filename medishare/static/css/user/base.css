@@ -22,7 +22,7 @@
 body {
   margin: 0;
   color: var(--text);
-  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  font-family: var(--font-sans);
   background: var(--bg);
 }
 
