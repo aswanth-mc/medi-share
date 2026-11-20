@@ -2,8 +2,12 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
 from django.shortcuts import get_object_or_404
+from django.db import transaction
 from django.db.models import Count, F, Q, Sum
+from django.db.models.functions import Coalesce
 from django.utils import timezone
 from django.contrib import messages
 
@@ -49,14 +53,64 @@ def register_user(request):
         latitude = request.POST.get('latitude')
         longitude = request.POST.get('longitude')
 
+        # CHECK REQUIRED FIELDS
+        if not username:
+            return render(
+                request,
+                '05-user/registration.html',
+                {
+                    'error': 'Username is required'
+                }
+            )
+
+        if not email:
+            return render(
+                request,
+                '05-user/registration.html',
+                {
+                    'error': 'Email is required'
+                }
+            )
+
+        if not password:
+            return render(
+                request,
+                '05-user/registration.html',
+                {
+                    'error': 'Password is required'
+                }
+            )
+
         # CHECK EMAIL EXISTS
-        if User.objects.filter(email=email).exists():
+        if User.objects.filter(email__iexact=email).exists():
 
             return render(
                 request,
                 '05-user/registration.html',
                 {
                     'error': 'Email already exists'
+                }
+            )
+
+        # CHECK USERNAME EXISTS
+        if User.objects.filter(username=username).exists():
+            return render(
+                request,
+                '05-user/registration.html',
+                {
+                    'error': 'Username already exists'
+                }
+            )
+
+        # VALIDATE PASSWORD
+        try:
+            validate_password(password, user=User(username=username, email=email))
+        except ValidationError as e:
+            return render(
+                request,
+                '05-user/registration.html',
+                {
+                    'error': ' '.join(e.messages)
                 }
             )
 
@@ -70,8 +124,8 @@ def register_user(request):
             full_name=full_name,
             blood_group=blood_group,
             location_name=location_name,
-            latitude=latitude,
-            longitude=longitude
+            latitude=float(latitude) if latitude else None,
+            longitude=float(longitude) if longitude else None
         )
 
         return redirect('login')
@@ -157,9 +211,12 @@ def user_dashboard(request):
         .select_related('unit')
         .exclude(expiry_date__lt=timezone.now().date())
         .annotate(
-            reserved=Count(
-                'medicine_requests',
-                filter=Q(medicine_requests__status__in=['pending', 'approved']),
+            reserved=Coalesce(
+                Sum(
+                    'medicine_requests__quantity',
+                    filter=Q(medicine_requests__status__in=['pending', 'approved']),
+                ),
+                0,
             )
         )
         .filter(quantity__gt=F('reserved'))
@@ -194,14 +251,6 @@ def request_medicine(request, donation_id):
 
     if request.method != 'POST':
         return redirect('user_dashboard')
-
-    donation = get_object_or_404(
-        MedicineDonation,
-        id=donation_id,
-        status='collected',
-        unit__isnull=False,
-        unit__is_verified=True,
-    )
 
     requested_quantity = request.POST.get('quantity')
 
@@ -239,58 +288,67 @@ def request_medicine(request, donation_id):
 
         return redirect('user_dashboard')
 
-    # EXPIRED MEDICINE
-    if donation.expiry_date < timezone.now().date():
-
-        messages.error(
-            request,
-            'This medicine has expired.'
+    with transaction.atomic():
+        donation = get_object_or_404(
+            MedicineDonation.objects.select_for_update(),
+            id=donation_id,
+            status='collected',
+            unit__isnull=False,
+            unit__is_verified=True,
         )
 
-        return redirect('user_dashboard')
+        # EXPIRED MEDICINE
+        if donation.expiry_date < timezone.now().date():
 
-    # AVAILABLE STOCK
-    approved_reserved = (
-        MedicineRequest.objects.filter(
+            messages.error(
+                request,
+                'This medicine has expired.'
+            )
+
+            return redirect('user_dashboard')
+
+        # AVAILABLE STOCK
+        approved_reserved = (
+            MedicineRequest.objects.filter(
+                donation=donation,
+                status__in=['pending', 'approved']
+            )
+            .aggregate(total=Sum('quantity'))['total']
+            or 0
+        )
+
+        available_stock = donation.quantity - approved_reserved
+
+        if requested_quantity > available_stock:
+
+            messages.error(
+                request,
+                f'Only {available_stock} medicines available.'
+            )
+
+            return redirect('user_dashboard')
+
+        # EXISTING REQUEST
+        if MedicineRequest.objects.filter(
+            requester=request.user,
             donation=donation,
-            status__in=['pending', 'approved']
+            status__in=['pending', 'approved'],
+        ).exists():
+
+            messages.error(
+                request,
+                'You already requested this medicine.'
+            )
+
+            return redirect('request_status')
+
+        # CREATE REQUEST
+        MedicineRequest.objects.create(
+            requester=request.user,
+            donation=donation,
+            unit=donation.unit,
+            quantity=requested_quantity,
         )
-        .aggregate(total=Sum('quantity'))['total']
-        or 0
-    )
-
-    available_stock = donation.quantity - approved_reserved
-
-    if requested_quantity > available_stock:
-
-        messages.error(
-            request,
-            f'Only {available_stock} medicines available.'
-        )
-
-        return redirect('user_dashboard')
-
-    # EXISTING REQUEST
-    if MedicineRequest.objects.filter(
-        requester=request.user,
-        donation=donation,
-        status__in=['pending', 'approved'],
-    ).exists():
-
-        messages.error(
-            request,
-            'You already requested this medicine.'
-        )
-
-        return redirect('request_status')
-
-    # CREATE REQUEST
-    MedicineRequest.objects.create(
-        requester=request.user,
-        donation=donation,
-        unit=donation.unit,
-        quantity=requested_quantity,
-    )
 
     messages.success(
         request,

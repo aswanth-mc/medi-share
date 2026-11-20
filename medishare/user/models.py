@@ -1,4 +1,5 @@
 from django.db import models
+from django.db.models import Sum
 from django.contrib.auth.models import AbstractUser
 from django.utils import timezone
 
@@ -67,9 +68,12 @@ class MedicineDonation(models.Model):
         ordering = ['-created_at']
 
     def reserved_quantity(self):
-        return self.medicine_requests.filter(
-            status__in=['pending', 'approved']
-        ).count()
+        return (
+            self.medicine_requests.filter(
+                status__in=['pending', 'approved']
+            ).aggregate(total=Sum('quantity'))['total']
+            or 0
+        )
 
     def available_quantity(self):
         return max(0, self.quantity - self.reserved_quantity())
