@@ -54,25 +54,6 @@ class UnitProfileEditForm(forms.Form):
         return email
 
 
-class AdminProfileEditForm(forms.ModelForm):
-    """Form for editing admin profile information"""
-    
-    class Meta:
-        model = User
-        fields = ['username', 'email']
-        widgets = {
-            'username': forms.TextInput(attrs={
-                'class': 'form-control',
-                'placeholder': 'Username',
-                'required': True
-            }),
-            'email': forms.EmailInput(attrs={
-                'class': 'form-control',
-                'placeholder': 'Email Address',
-                'required': True
-            }),
-        }
-
     def __init__(self, *args, user=None, **kwargs):
         super().__init__(*args, **kwargs)
         self.user = user

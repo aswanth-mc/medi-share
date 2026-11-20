@@ -5,8 +5,10 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db import transaction
+from django.db.models import Sum
 import json
 from django.shortcuts import get_object_or_404, render, redirect
+from django.utils import timezone
 from .models import PalliativeUnit
 from user.models import MedicineDonation, MedicineRequest
 from .forms import (
@@ -142,7 +144,6 @@ def unit_dashboard(request):
     collected_donations = MedicineDonation.objects.filter(unit=unit, status='collected')
     pending_requests_count = MedicineRequest.objects.filter(unit=unit,status='pending').count()
     inventory_stock = collected_donations.count()
-    pending_requests_count = MedicineRequest.objects.filter(unit=unit,status='pending').count()
     approved_requests_count = MedicineRequest.objects.filter( unit=unit, status='approved' ).count()
     fulfilled_requests_count = MedicineRequest.objects.filter( unit=unit, status='fulfilled' ).count()
 
@@ -150,48 +151,53 @@ def unit_dashboard(request):
     inventory_preview = ( MedicineDonation.objects .filter( unit=unit, status='collected' ) .order_by('-created_at')[:6] )
 
     # monthly donations
-    from django.db.models.functions import ExtractMonth 
-    from django.db.models import Count 
-    import json
+# monthly donations
+    from django.db.models.functions import TruncMonth
+    from django.db.models import Count
 
-    monthly_data = ( MedicineDonation.objects .filter(unit=unit) .annotate(month=ExtractMonth('created_at')) .values('month') .annotate(total=Count('id')) .order_by('month') )
-    month_labels=[]
-    month_totals=[]
-    month_names = [ 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec' ]    
-    for item in monthly_data: 
-        month_labels.append( month_names[item['month']-1] ) 
-        month_totals.append( item['total'] )
+    monthly_data = (
+        MedicineDonation.objects
+        .filter(unit=unit)
+        .annotate(month=TruncMonth('created_at'))
+        .values('month')
+        .annotate(total=Count('id'))
+        .order_by('month')
+    )
+
+    month_labels = [
+        item['month'].strftime('%b %Y')
+        for item in monthly_data
+        if item['month'] is not None
+    ]
+    month_totals = [
+        item['total']
+        for item in monthly_data
+        if item['month'] is not None
+    ]
 
 # INVENTORY HEALTH
 
-    total_inventory = (
-    MedicineDonation.objects
-        .filter(
-            unit=unit,
-            status='collected'
-        )
-        .count()
-        )
+    collected_inventory = list(collected_donations)
+    total_stock = sum(donation.quantity for donation in collected_inventory)
+    reserved_quantities = dict(
+        MedicineRequest.objects
+        .filter(unit=unit, status__in=('pending', 'approved'))
+        .values('donation_id')
+        .annotate(total=Sum('quantity'))
+        .values_list('donation_id', 'total')
+    )
+    today = timezone.localdate()
+    healthy_stock = sum(
+        max(donation.quantity - reserved_quantities.get(donation.pk, 0), 0)
+        for donation in collected_inventory
+        if donation.expiry_date >= today
+    )
 
-    healthy_inventory = (
-        MedicineDonation.objects
-            .filter(
-                unit=unit,
-                status='collected',
-                quantity__gt=0
-            )
-            .count()
-)
-
-    if total_inventory > 0:
-
-        inventory_health = int(
-            (healthy_inventory / total_inventory) * 100
-        )
-
-    else:
-
-        inventory_health = 0
+    inventory_health = (
+        int((healthy_stock / total_stock) * 100)
+        if total_stock > 0
+        else 0
+    )
 
 
     dash_offset = 377 - (
