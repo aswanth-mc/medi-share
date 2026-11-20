@@ -25,7 +25,7 @@
                         <span>Verified Unit</span>
                     </div>
                     {% else %}
-                    <div class="profile-badge" style="background: rgba(243, 156, 18, 0.2);">
+                    <div class="profile-badge profile-badge--pending">
                         <i class="bi bi-hourglass-split"></i>
                         <span>Pending Verification</span>
                     </div>
@@ -118,7 +118,7 @@
                         Verified
                     </span>
                     {% else %}
-                    <span style="color: #f39c12;">Pending</span>
+                    <span class="status-pending-text">Pending</span>
                     {% endif %}
                 </div>
                 <p class="info-card-label">Current status</p>
@@ -144,15 +144,15 @@
         </div>
 
         <!-- Action Buttons -->
-        <div class="profile-info-grid" style="margin-top: 2rem;">
-            <div class="info-card text-center" style="cursor: pointer; transition: var(--transition);">
-                <a href="{% url 'unit_edit_profile' %}" class="btn btn-primary" style="width: 100%; justify-content: center;">
+        <div class="profile-info-grid profile-actions-grid">
+            <div class="info-card text-center info-card--action">
+                <a href="{% url 'unit_edit_profile' %}" class="btn btn-primary btn--full">
                     <i class="bi bi-pencil-square"></i>
                     Edit Profile
                 </a>
             </div>
-            <div class="info-card text-center" style="cursor: pointer; transition: var(--transition);">
-                <a href="{% url 'unit_change_password' %}" class="btn btn-secondary" style="width: 100%; justify-content: center;">
+            <div class="info-card text-center info-card--action">
+                <a href="{% url 'unit_change_password' %}" class="btn btn-secondary btn--full">
                     <i class="bi bi-lock"></i>
                     Change Password
                 </a>

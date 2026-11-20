@@ -66,9 +66,11 @@
     const unitSidebar = document.getElementById("unitSidebar");
     const menuButton = document.getElementById("menuButton");
 
-    menuButton.addEventListener("click", () => {
-      unitSidebar.classList.toggle("is-open");
-    });
+    if (menuButton) {
+      menuButton.addEventListener("click", () => {
+        unitSidebar.classList.toggle("is-open");
+      });
+    }
   </script>
   {% block extra_scripts %}{% endblock %}
 </body>

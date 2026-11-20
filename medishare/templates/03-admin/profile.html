@@ -123,7 +123,7 @@
                     <i class="bi bi-graph-up"></i>
                     Platform Status
                 </div>
-                <p class="info-card-label" style="margin: 0; line-height: 1.6;">
+                <p class="info-card-label info-card-label--stats">
                     <strong>Active Users:</strong> {{ total_users }}<br>
                     <strong>Active Units:</strong> {{ verified_units }}<br>
                     <strong>Pending Approvals:</strong> {{ pending_units }}
@@ -134,7 +134,7 @@
                     <i class="bi bi-activity"></i>
                     Platform Activity
                 </div>
-                <p class="info-card-label" style="margin: 0; line-height: 1.6;">
+                <p class="info-card-label info-card-label--stats">
                     <strong>Total Donations:</strong> {{ total_donations }}<br>
                     <strong>Total Requests:</strong> {{ total_requests }}<br>
                     <strong>Units to Verify:</strong> {{ pending_units }}
@@ -143,15 +143,15 @@
         </div>
 
         <!-- Action Buttons -->
-        <div class="profile-info-grid" style="margin-top: 2rem;">
-            <div class="info-card text-center" style="cursor: pointer; transition: var(--transition);">
-                <a href="{% url 'admin_edit_profile' %}" class="btn btn-primary" style="width: 100%; justify-content: center;">
+        <div class="profile-info-grid profile-actions-grid">
+            <div class="info-card text-center info-card--action">
+                <a href="{% url 'admin_edit_profile' %}" class="btn btn-primary btn--full">
                     <i class="bi bi-pencil-square"></i>
                     Edit Profile
                 </a>
             </div>
-            <div class="info-card text-center" style="cursor: pointer; transition: var(--transition);">
-                <a href="{% url 'admin_change_password' %}" class="btn btn-secondary" style="width: 100%; justify-content: center;">
+            <div class="info-card text-center info-card--action">
+                <a href="{% url 'admin_change_password' %}" class="btn btn-secondary btn--full">
                     <i class="bi bi-lock"></i>
                     Change Password
                 </a>

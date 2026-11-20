@@ -80,9 +80,11 @@
     const sidebar = document.getElementById("sidebar");
     const menuButton = document.getElementById("menuButton");
 
-    menuButton.addEventListener("click", () => {
-      sidebar.classList.toggle("is-open");
-    });
+    if (menuButton) {
+      menuButton.addEventListener("click", () => {
+        sidebar.classList.toggle("is-open");
+      });
+    }
   </script>
   {% block extra_scripts %}{% endblock %}
 </body>

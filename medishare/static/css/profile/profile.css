@@ -288,3 +288,40 @@
     }
 
 }
+
+/* ==========================================
+   EXTRACTED FROM INLINE STYLES
+========================================== */
+
+/* Stats summary paragraphs inside info cards */
+.info-card-label--stats {
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Action button grid spacing */
+.profile-actions-grid {
+    margin-top: 2rem;
+}
+
+/* Clickable action info cards */
+.info-card--action {
+    cursor: pointer;
+    transition: var(--transition, 0.3s ease);
+}
+
+/* Full-width centred buttons inside action cards */
+.btn--full {
+    width: 100%;
+    justify-content: center;
+}
+
+/* Pending verification badge variant */
+.profile-badge--pending {
+    background: rgba(243, 156, 18, 0.2);
+}
+
+/* Pending verification status text */
+.status-pending-text {
+    color: #f39c12;
+}
